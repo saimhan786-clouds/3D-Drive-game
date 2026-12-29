@@ -11,6 +11,98 @@ const state = {
     lastObstacleTime: 0,
     input: { up: false, down: false }
 };
+// SOUNDS + HIGH SCORE
+let audioContext = null;
+let engineOscillator = null;
+let engineGain = null;
+let wasBraking = false;
+let highScoreBeatenThisRun = false;
+let highScore = Number(localStorage.getItem('3dDriverHighScore') || 0);
+
+function prepareAudio() {
+    const AudioClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioClass) return;
+
+    if (!audioContext) audioContext = new AudioClass();
+    if (audioContext.state === 'suspended') audioContext.resume();
+}
+
+function playTone(start, end, duration, type = 'sine', volume = 0.12) {
+    if (!audioContext) return;
+
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const now = audioContext.currentTime;
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(start, now);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(1, end), now + duration);
+
+    gain.gain.setValueAtTime(volume, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.start(now);
+    osc.stop(now + duration);
+}
+
+function updateEngineSound() {
+    if (!audioContext) return;
+
+    if (state.isPlaying && state.input.up) {
+        if (!engineOscillator) {
+            engineOscillator = audioContext.createOscillator();
+            engineGain = audioContext.createGain();
+
+            engineOscillator.type = 'sawtooth';
+            engineGain.gain.value = 0.0001;
+
+            engineOscillator.connect(engineGain);
+            engineGain.connect(audioContext.destination);
+            engineOscillator.start();
+        }
+
+        engineOscillator.frequency.setTargetAtTime(
+            65 + state.speed * 95,
+            audioContext.currentTime,
+            0.08
+        );
+
+        engineGain.gain.setTargetAtTime(0.035, audioContext.currentTime, 0.05);
+    } else if (engineOscillator) {
+        engineGain.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.04);
+
+        const oldOscillator = engineOscillator;
+        engineOscillator = null;
+        engineGain = null;
+
+        setTimeout(() => {
+            try { oldOscillator.stop(); } catch (e) {}
+            try { oldOscillator.disconnect(); } catch (e) {}
+        }, 180);
+    }
+}
+
+function playBrakeSound() {
+    playTone(520, 150, 0.22, 'triangle', 0.10);
+}
+
+function playCrashSound() {
+    playTone(180, 38, 0.55, 'sawtooth', 0.20);
+}
+
+function playHighScoreSound() {
+    playTone(520, 780, 0.16, 'sine', 0.13);
+    setTimeout(() => playTone(780, 1040, 0.24, 'sine', 0.13), 150);
+}
+
+function updateScoreDisplay(score) {
+    document.getElementById('score').innerHTML =
+        `<span>SCORE: ${score}</span>` +
+        `<span style="color:#00ffff;text-shadow:0 0 6px #00ffff,0 0 14px #a000ff;margin-left:14px;">HIGH SCORE: ${highScore}</span>`;
+}
 
 // Configuration
 const CONFIG = {
@@ -526,6 +618,9 @@ function spawnEnvironment() {
 
 function startGame() {
     if (state.isPlaying) return;
+    prepareAudio();
+    wasBraking = false;
+    highScoreBeatenThisRun = false;
     state.isPlaying = true;
     state.gameOver = false;
     state.score = 0;
@@ -549,6 +644,10 @@ function resetGame() {
 }
 
 function gameOver() {
+    playCrashSound();
+    state.input.up = false;
+    state.input.down = false;
+    updateEngineSound();
     state.isPlaying = false;
     state.gameOver = true;
     document.getElementById('game-over').classList.remove('hidden');
@@ -629,6 +728,12 @@ function update() {
     // Clamp Speed
     if (state.speed > CONFIG.maxSpeed) state.speed = CONFIG.maxSpeed;
     if (state.speed < CONFIG.minSpeed) state.speed = CONFIG.minSpeed;
+    updateEngineSound();
+ if (state.input.down && !wasBraking) {
+    playBrakeSound();
+}
+
+wasBraking = state.input.down;
 
     // Move Car smoothly to lane
     const targetX = state.lane * CONFIG.laneWidth;
@@ -716,7 +821,20 @@ function update() {
 
     // Score based on distance traveled (speed)
     state.score += state.speed;
-    document.getElementById('score').innerText = `SCORE: ${Math.floor(state.score / 10)}`;
+
+const currentScore = Math.floor(state.score / 10);
+
+if (currentScore > highScore) {
+    highScore = currentScore;
+    localStorage.setItem('3dDriverHighScore', String(highScore));
+
+    if (!highScoreBeatenThisRun) {
+        highScoreBeatenThisRun = true;
+        playHighScoreSound();
+    }
+}
+
+updateScoreDisplay(currentScore);
 
     // Update Speedometer
     const kmh = Math.floor(state.speed * 200);
