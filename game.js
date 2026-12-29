@@ -70,7 +70,7 @@ function updateEngineSound() {
             0.08
         );
 
-        engineGain.gain.setTargetAtTime(0.035, audioContext.currentTime, 0.05);
+        engineGain.gain.setTargetAtTime(0.18, audioContext.currentTime, 0.05);
     } else if (engineOscillator) {
         engineGain.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.04);
 
@@ -86,16 +86,16 @@ function updateEngineSound() {
 }
 
 function playBrakeSound() {
-    playTone(520, 150, 0.22, 'triangle', 0.10);
+    playTone(700, 100, 0.35, 'sawtooth', 0.20);
 }
 
 function playCrashSound() {
-    playTone(180, 38, 0.55, 'sawtooth', 0.20);
+   playTone(180, 38, 0.55, 'sawtooth', 0.20);
 }
 
 function playHighScoreSound() {
-    playTone(520, 780, 0.16, 'sine', 0.13);
-    setTimeout(() => playTone(780, 1040, 0.24, 'sine', 0.13), 150);
+    playTone(520, 780, 0.16, 'sine', 0.20);
+    setTimeout(() => playTone(780, 1040, 0.24, 'sine', 0.20), 150);
 }
 
 function updateScoreDisplay(score) {
