@@ -1,16 +1,27 @@
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --cyan: #32dfff;
+    --blue: #087cff;
+    --gold: #ffc857;
+    --dark: #07111f;
+}
+
 body {
     margin: 0;
     overflow: hidden;
-    background-color: #000;
-    font-family: 'Courier New', Courier, monospace;
+    background: radial-gradient(ellipse at center, #172b43, #03070e 85%);
+    font-family: Arial, sans-serif;
     user-select: none;
     -webkit-user-select: none;
 }
 
 #game-container {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     z-index: 1;
@@ -18,8 +29,7 @@ body {
 
 #ui-layer {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     z-index: 2;
@@ -29,52 +39,59 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
-    color: #fff;
-    text-shadow: 0 0 10px #ff00de;
+    color: white;
+    text-shadow: 0 3px 15px #000;
 }
 
 #score {
     position: absolute;
-    top: 20px;
-    left: 20px;
-    font-size: 24px;
-    font-weight: bold;
-    color: #00ffff;
-    text-shadow: 0 0 5px #00ffff;
+    top: 22px;
+    left: 22px;
+    padding: 13px 20px;
+    font-size: 23px;
+    font-weight: 900;
+    color: #fff;
+    background: linear-gradient(135deg,rgba(10,35,60,.9),rgba(5,12,25,.9));
+    border: 1px solid rgba(50,223,255,.7);
+    border-radius: 14px;
+    box-shadow: 0 0 18px rgba(0,190,255,.22), inset 0 0 15px rgba(0,150,255,.08);
+    backdrop-filter: blur(15px);
 }
 
 #speedometer {
     position: absolute;
-    top: 60px;
-    left: 20px;
-    font-size: 32px;
-    font-weight: bold;
-    color: #00ffff;
-    text-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff;
+    top: 88px;
+    left: 22px;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--cyan);
+    text-shadow: 0 0 8px #00bfff, 0 0 25px rgba(0,180,255,.6);
+    letter-spacing: 1px;
 }
 
 h1 {
-    font-size: 48px;
-    margin: 0 0 20px 0;
-    color: #ff00de;
+    font-size: clamp(34px, 6vw, 65px);
+    font-weight: 1000;
+    letter-spacing: 4px;
+    margin: 0 0 20px;
+    color: white;
+    background: linear-gradient(120deg,#fff,#6beaff,#ffc857);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 5px 15px rgba(0,180,255,.4));
 }
 
 p {
-    font-size: 24px;
+    font-size: 19px;
     margin: 0;
-    animation: blink 1s infinite;
+    color: #d9f7ff;
+    animation: blink 1.5s infinite;
 }
 
 @keyframes blink {
-
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0.5;
-    }
+    0%,100% { opacity: 1; }
+    50% { opacity: .55; }
 }
 
 .hidden {
@@ -83,99 +100,115 @@ p {
 
 #start-screen,
 #game-over {
-    background: rgba(0, 0, 0, 0.7);
-    padding: 40px;
-    border: 2px solid #ff00de;
-    border-radius: 10px;
-    box-shadow: 0 0 20px #ff00de;
+    background: linear-gradient(145deg,rgba(17,38,62,.96),rgba(3,9,20,.96));
+    padding: 48px;
+    border: 1px solid rgba(50,223,255,.65);
+    border-radius: 22px;
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.7),
+        0 0 30px rgba(0,160,255,.2),
+        inset 0 1px rgba(255,255,255,.2);
+    backdrop-filter: blur(20px);
     pointer-events: auto;
 }
 
 #controls {
     position: absolute;
-    bottom: 20px;
+    bottom: 24px;
     left: 0;
     width: 100%;
     display: flex;
     justify-content: center;
-    gap: 15px;
+    gap: 16px;
     padding: 0 20px;
-    box-sizing: border-box;
     pointer-events: none;
 }
 
 button {
     pointer-events: auto;
-    background: rgba(0, 255, 255, 0.2);
-    border: 2px solid #00ffff;
-    color: #00ffff;
+    background: linear-gradient(145deg,#147ba8,#092c4b);
+    border: 1px solid #69eaff;
+    color: #fff;
     padding: 15px 30px;
-    font-size: 20px;
-    font-weight: bold;
-    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 900;
+    border-radius: 13px;
     touch-action: manipulation;
     user-select: none;
-    font-family: 'Courier New', Courier, monospace;
-    text-shadow: 0 0 5px #00ffff;
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+    font-family: Arial,sans-serif;
+    letter-spacing: 1px;
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.4),
+        0 0 12px rgba(0,190,255,.2),
+        inset 0 1px rgba(255,255,255,.3);
     min-width: 90px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+button:hover {
+    background: linear-gradient(145deg,#21b9e9,#07558b);
+    box-shadow: 0 0 24px rgba(0,200,255,.45);
+    transform: translateY(-2px);
 }
 
 button:active {
-    background: rgba(0, 255, 255, 0.5);
-    transform: scale(0.95);
+    transform: scale(.94);
 }
 
 #btn-brake {
-    border-color: #ff0055;
-    color: #ff0055;
-    background: rgba(255, 0, 85, 0.2);
-    box-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
-    text-shadow: 0 0 5px #ff0055;
+    border-color: #ff667b;
+    color: white;
+    background: linear-gradient(145deg,#bd304b,#481323);
+    box-shadow: 0 0 15px rgba(255,40,80,.2);
 }
 
-#btn-brake:active {
-    background: rgba(255, 0, 85, 0.5);
+#btn-brake:hover {
+    background: linear-gradient(145deg,#ed4264,#77172d);
+    box-shadow: 0 0 22px rgba(255,40,80,.4);
 }
 
 #btn-about {
     position: absolute;
     top: 20px;
     right: 20px;
-    padding: 10px 20px;
-    font-size: 18px;
-    background: rgba(0, 255, 255, 0.1);
-    border: 1px solid #00ffff;
-    color: #00ffff;
+    padding: 12px 22px;
+    font-size: 15px;
+    background: linear-gradient(145deg,#163b58,#091827);
+    border: 1px solid var(--gold);
+    color: var(--gold);
     cursor: pointer;
     z-index: 10;
     pointer-events: auto;
+    box-shadow: 0 0 15px rgba(255,200,87,.15);
+    backdrop-filter: blur(12px);
 }
 
 #btn-about:hover {
-    background: rgba(0, 255, 255, 0.3);
+    background: linear-gradient(145deg,#79551a,#38270c);
+    box-shadow: 0 0 20px rgba(255,200,87,.3);
 }
 
 #about-modal {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.9);
+    background: rgba(0,0,0,.85);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 20;
     pointer-events: auto;
+    backdrop-filter: blur(12px);
 }
 
 .about-content {
-    background: #111;
-    padding: 40px;
-    border: 2px solid #ff00de;
-    border-radius: 15px;
-    box-shadow: 0 0 30px rgba(255, 0, 222, 0.5);
+    background: linear-gradient(145deg,#182e49,#050d19);
+    padding: 45px;
+    border: 1px solid var(--gold);
+    border-radius: 22px;
+    box-shadow: 0 0 35px rgba(255,200,87,.15), 0 25px 80px #000;
     text-align: center;
     position: relative;
     max-width: 80%;
@@ -186,30 +219,73 @@ button:active {
     top: 10px;
     right: 20px;
     font-size: 30px;
-    color: #ff00de;
+    color: var(--gold);
     cursor: pointer;
 }
 
 .tech-stack {
-    font-size: 18px;
-    color: #aaa;
-    margin-bottom: 10px;
+    font-size: 17px;
+    color: #b4c8dc;
+    margin-bottom: 12px;
 }
 
 .created-by {
-    font-size: 16px;
-    color: #fff;
-    margin-bottom: 5px;
+    font-size: 14px;
+    color: var(--gold);
+    margin-bottom: 8px;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
 }
 
 .author-name {
-    font-size: 48px;
+    font-size: clamp(30px,5vw,48px);
     font-weight: 900;
-    color: #00ffff;
+    color: #fff;
     margin: 0;
-    text-shadow: 0 0 15px #00ffff, 2px 2px 0px #ff00de;
-    font-family: 'Arial Black', sans-serif;
+    text-shadow: 0 0 18px rgba(50,223,255,.7);
+    font-family: Arial,sans-serif;
     letter-spacing: 1px;
+}
+
+@media (max-width:600px) {
+    #start-screen,
+    #game-over {
+        padding: 28px 18px;
+        width: 88%;
+    }
+
+    #controls {
+        gap: 8px;
+        padding: 0 8px;
+        bottom: 15px;
+    }
+
+    button {
+        min-width: 65px;
+        padding: 13px 15px;
+        font-size: 14px;
+    }
+
+    #score {
+        top: 12px;
+        left: 12px;
+        font-size: 17px;
+    }
+
+    #speedometer {
+        top: 65px;
+        left: 12px;
+        font-size: 25px;
+    }
+
+    #btn-about {
+        top: 12px;
+        right: 12px;
+        padding: 10px 14px;
+    }
+
+    .about-content {
+        padding: 35px 20px;
+        max-width: 90%;
+    }
 }
