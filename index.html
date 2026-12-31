@@ -1,47 +1,292 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-<meta name="google-site-verification" content="O5bwUkmmdwhOAuX0IoZSlk5Pi735aX0OQK_OTrumj3c" />
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
     <title>3D Driver Game</title>
+
+    <meta name="theme-color" content="#080d18">
+    <meta name="description" content="Experience the ultimate 3D driving game.">
+
+    <meta name="google-site-verification" content="O5bwUkmmdwhOAuX0IoZSlk5Pi735aX0OQK_OTrumj3c">
+
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="stylesheet" href="style.css">
+
     <script src="three.min.js"></script>
 </head>
 
 <body>
+
+    <!-- 3D GAME WORLD -->
     <div id="game-container"></div>
+
+    <!-- MAIN UI -->
     <div id="ui-layer">
-        <button id="btn-about">ABOUT</button>
-        <div id="about-modal" class="hidden">
-            <div class="about-content">
-                <span id="close-about">&times;</span>
-                <p class="tech-stack">Built with Three.js & WebGL</p>
-                <p class="created-by">Created By</p>
-                <h1 class="author-name">Absar</h1>
+
+        <!-- HEADER -->
+        <header id="top-bar">
+
+            <div class="brand">
+                <span class="brand-mark">3D</span>
+                <span class="brand-name">DRIVER GAME</span>
             </div>
+
+            <button id="btn-about">ABOUT</button>
+
+        </header>
+
+
+        <!-- CAR SHOWROOM LOBBY -->
+        <section id="lobby-screen">
+
+            <div class="lobby-heading">
+
+                <p class="lobby-tag">
+                    THE ULTIMATE DRIVING EXPERIENCE
+                </p>
+
+                <h1>
+                    CHOOSE YOUR <span>RIDE</span>
+                </h1>
+
+                <p class="lobby-subtitle">
+                    Discover your dream car and hit the road.
+                </p>
+
+            </div>
+
+
+            <!-- SHOWROOM -->
+            <div class="showroom">
+
+                <div class="showroom-top">
+
+                    <span>PREMIUM GARAGE</span>
+
+                    <span class="online-status">
+                        ● GARAGE OPEN
+                    </span>
+
+                </div>
+
+
+                <!-- MAIN CAR PREVIEW -->
+                <div id="car-preview">
+
+                    <div class="preview-glow"></div>
+
+                    <div class="preview-label">
+                        3D VEHICLE PREVIEW
+                    </div>
+
+                    <div class="preview-platform"></div>
+
+                </div>
+
+
+                <!-- CAR DETAILS -->
+                <div class="car-information">
+
+                    <div>
+
+                        <p class="car-category">
+                            SELECTED VEHICLE
+                        </p>
+
+                        <h2 id="car-name">
+                            SPORTS CAR
+                        </h2>
+
+                        <p id="car-description">
+                            Your journey starts here.
+                        </p>
+
+                    </div>
+
+                    <div class="car-number">
+
+                        <span id="car-number">01</span>
+
+                        <span class="car-total">
+                            / 06
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CAR SELECTOR -->
+                <div class="car-selector">
+
+                    <button id="car-prev" aria-label="Previous car">
+                        ❮
+                    </button>
+
+                    <div class="selection-indicator">
+
+                        <span class="active-dot"></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    <button id="car-next" aria-label="Next car">
+                        ❯
+                    </button>
+
+                </div>
+
+
+                <!-- UNLOCK BUTTON -->
+                <button id="unlock-car" class="hidden">
+
+                    <span>▶ WATCH AD & UNLOCK</span>
+
+                </button>
+
+
+                <!-- LOCK STATUS -->
+                <p id="car-status">
+                    ✓ READY TO DRIVE
+                </p>
+
+
+                <!-- PLAY BUTTON -->
+                <button id="start-game">
+
+                    <span>PLAY GAME</span>
+
+                    <span class="play-arrow">
+                        ➜
+                    </span>
+
+                </button>
+
+
+                <p class="lobby-footer">
+                    SELECT YOUR VEHICLE • START YOUR JOURNEY
+                </p>
+
+            </div>
+
+
+            <!-- SIX CAR QUICK SELECT -->
+            <div id="car-list">
+
+                <button class="car-card active" data-car="0">
+                    <span class="car-card-number">01</span>
+                    <span class="car-card-name">SPORTS CAR</span>
+                    <span class="car-card-status">FREE</span>
+                </button>
+
+                <button class="car-card locked" data-car="1">
+                    <span class="car-card-number">02</span>
+                    <span class="car-card-name">BLACK SUPERCAR</span>
+                    <span class="car-card-status">LOCKED</span>
+                </button>
+
+                <button class="car-card locked" data-car="2">
+                    <span class="car-card-number">03</span>
+                    <span class="car-card-name">YELLOW RACER</span>
+                    <span class="car-card-status">LOCKED</span>
+                </button>
+
+                <button class="car-card locked" data-car="3">
+                    <span class="car-card-number">04</span>
+                    <span class="car-card-name">BLUE HYPERCAR</span>
+                    <span class="car-card-status">LOCKED</span>
+                </button>
+
+                <button class="car-card locked" data-car="4">
+                    <span class="car-card-number">05</span>
+                    <span class="car-card-name">WHITE LUXURY</span>
+                    <span class="car-card-status">LOCKED</span>
+                </button>
+
+                <button class="car-card locked" data-car="5">
+                    <span class="car-card-number">06</span>
+                    <span class="car-card-name">GREEN BEAST</span>
+                    <span class="car-card-status">LOCKED</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- GAME HUD -->
+        <div id="score">
+            SCORE: 0
         </div>
-        <div id="score">SCORE: 0</div>
-        <div id="speedometer">SPEED: 0 km/h</div>
-        <div id="start-screen">
-            <h1>3D DRIVER GAME</h1>
-            <p>Tap or Press Any Key to Start</p>
+
+        <div id="speedometer">
+            SPEED: 0 km/h
         </div>
+
+
+        <!-- GAME OVER -->
         <div id="game-over" class="hidden">
+
             <h1>CRASHED!</h1>
+
             <p>Tap to Restart</p>
+
         </div>
+
+
+        <!-- DRIVING CONTROLS -->
         <div id="controls">
+
             <button id="btn-brake">BRAKE</button>
+
             <button id="btn-left">LEFT</button>
+
             <button id="btn-right">RIGHT</button>
+
             <button id="btn-gas">GAS</button>
+
         </div>
+
+
+        <!-- ABOUT MODAL -->
+        <div id="about-modal" class="hidden">
+
+            <div class="about-content">
+
+                <span id="close-about">&times;</span>
+
+                <p class="tech-stack">
+                    BUILT WITH THREE.JS & WEBGL
+                </p>
+
+                <p class="created-by">
+                    CREATED BY
+                </p>
+
+                <h1 class="author-name">
+                    Absar
+                </h1>
+
+                <p>3D DRIVER GAME</p>
+
+            </div>
+
+        </div>
+
     </div>
+
+
+    <!-- GAME JAVASCRIPT -->
     <script src="game.js"></script>
+
 </body>
 
 </html>
