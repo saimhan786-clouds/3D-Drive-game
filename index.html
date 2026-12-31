@@ -23,6 +23,17 @@
                 <p class="created-by">Created By</p>
                 <h1 class="author-name">Absar</h1>
             </div>
+            <button id="btn-download" onclick="downloadGame()">DOWNLOAD GAME</button>
+
+<script>
+function downloadGame() {
+    const link = document.createElement('a');
+    link.href = 'https://saimhan786-clouds.github.io/3D-Drive-game/';
+    link.download = '3D-Driver-Game.html';
+    link.target = '_blank';
+    link.click();
+}
+</script>
         </div>
         <div id="score">SCORE: 0</div>
         <div id="speedometer">SPEED: 0 km/h</div>
